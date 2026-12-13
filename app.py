@@ -1,14 +1,21 @@
+import sqlite3
 from flask import Flask, render_template 
 
 app = Flask(__name__)
+DATABASE = "progress.db"
+
+def get_db():
+    conn = sqlite3.connect(DATABASE)
+    conn.row_factory = sqlite3.Row
+    return conn
 
 @app.route('/')
 def index():
-    workouts = [
-        {"date": "2023-01-01", "exercise": "push up", "sets": 1, "reps": 10, "note": "Good form"},
-        {"date": "2023-01-02", "exercise": "Squats", "sets": 1, "reps": 15, "note": "Feeling strong"},
-        {"date": "2023-01-03", "exercise": "Pull ups", "sets": 1, "reps": 5, "note": "Need to improve grip strength"},
-    ]   
+    conn = get_db()
+    workouts = conn.execute(
+        "SELECT * FROM workouts ORDER BY date DESC, id DESC"
+    ).fetchall()            # Take all rows, newest first
+    conn.close()            # Close when done
     return render_template('index.html', workouts=workouts)
 
 if __name__ == '__main__':
