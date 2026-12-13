@@ -1,5 +1,5 @@
 import sqlite3
-from flask import Flask, render_template 
+from flask import Flask, render_template, request, redirect, url_for
 
 app = Flask(__name__)
 DATABASE = "progress.db"
@@ -9,7 +9,7 @@ def get_db():
     conn.row_factory = sqlite3.Row
     return conn
 
-@app.route('/')
+@app.route("/")
 def index():
     conn = get_db()
     workouts = conn.execute(
@@ -18,5 +18,25 @@ def index():
     conn.close()            # Close when done
     return render_template('index.html', workouts=workouts)
 
+@app.route("/add", methods=["GET", "POST"])
+def add():
+    if request.method == "POST":
+        date = request.form["date"]
+        exercise = request.form["exercise"]
+        sets = request.form["sets"]
+        reps = request.form["reps"]
+        note = request.form["note"]
+
+        conn = get_db()
+        conn.execute(
+            "INSERT INTO workouts (date, exercise, sets, reps, note) VALUES (?, ?, ?, ?, ?)",
+            (date, exercise, sets, reps, note),
+        )
+        conn.commit()
+        conn.close()
+        return redirect(url_for("index"))
+    
+    return render_template("add.html")
+
 if __name__ == '__main__':
-    app.run(debug=True)
+    app.run(debug=True) 

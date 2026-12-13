@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h2>Add a new workout session</h2>
+<form method="POST">
+    <p>Date: <input type="date" name="date" required></p>
+    <p>Exercise: <input type="text" name="exercise" required></p>
+    <p>Sets: <input type="number" min="1" name="sets" required></p>
+    <p>Reps: <input type="number" min="1" name="reps" required></p>
+    <p>Note: <textarea  name="note"></textarea></p>
+    <button type="submit">Save</button>
+</form>
+{% endblock %}
