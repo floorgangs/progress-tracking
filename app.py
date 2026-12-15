@@ -63,5 +63,22 @@ def edit(id):
         return redirect(url_for("index"))
     return render_template("edit.html", workout=workout)
 
+@app.route("/delete/<int:id>", methods=["POST"])
+def delete(id):
+    conn = get_db()
+    workout = conn.execute("SELECT * FROM workouts WHERE id = ?", (id,)).fetchone()
+    conn.close()
+    if workout is None:
+        abort(404)
+    conn = get_db()
+    conn.execute(
+        "DELETE FROM workouts WHERE id=? ",
+        (id,),
+        )
+    conn.commit()
+    conn.close()
+    return redirect(url_for("index"))
+
+
 if __name__ == '__main__':
     app.run(debug=True) 

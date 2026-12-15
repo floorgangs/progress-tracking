@@ -13,7 +13,13 @@
         <td>{{ w["sets"] }}</td>
         <td>{{ w["reps"] }}</td>
         <td>{{ w["note"] }}</td>
-        <td><a href="{{ url_for('edit', id=w['id']) }}">Adjust</a></td>
+        <td>
+            <a href="{{ url_for('edit', id=w['id']) }}">Adjust</a>
+            <form method="POST" action="{{ url_for('delete', id=w['id']) }}" style="display:inline">
+                <button onclick="return confirm('DO YOUR REALLY WANT TO DELETE THIS ?')">Delete</button>
+            </form>
+        </td>
+        
     </tr>
     {% endfor %}
 </table>
